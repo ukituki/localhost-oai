@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     poll_interval: float = 3.0
     cooldown_seconds: float = 30.0
     low_stock_threshold: int = 2
-    reorder_store_url: str = "https://glovoapp.com/pl/en/search/?query=juice"
+    reorder_store_url: str = "https://www.frisco.pl/kategoria/soki,i,nektary"
 
 
 settings = Settings()

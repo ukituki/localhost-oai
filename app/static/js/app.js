@@ -141,7 +141,7 @@ function showReorderModal(count) {
     message = `You only have <strong>${count}</strong> drinks left. Time to restock!`;
   }
   reorderMessage.innerHTML =
-    `${message}<span class="modal-browser-note">Opening juice store in your browser…</span>`;
+    `${message}<span class="modal-browser-note">Opening Frisco.pl in your browser…</span>`;
   reorderModal.classList.remove("hidden");
 }
 
@@ -265,7 +265,7 @@ function connectSSE() {
     if (payload.type === "reorder") {
       const left = payload.data.drink_count;
       showToast(
-        left != null ? `Opening juice store — ${left} drinks left` : "Opening juice store…",
+        left != null ? `Opening Frisco.pl — ${left} drinks left` : "Opening Frisco.pl…",
       );
     }
     if (payload.type === "count_change") {
