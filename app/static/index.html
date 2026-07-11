@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drink Counter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">🥤</div>
+        <div>
+          <h1>Drink Counter</h1>
+          <p>Qwen3-VL · live camera · Ollama</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <div id="status-pill" class="pill pill-live">Live</div>
+        <div id="last-scan" class="last-scan muted mono">—</div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel panel-video">
+        <div class="panel-head">
+          <h2>Last scan</h2>
+          <span id="frame-meta" class="muted mono">640×480</span>
+        </div>
+        <div class="video-wrap">
+          <img id="scan-image" class="scan-image hidden" alt="Last scanned frame" />
+          <div id="scan-placeholder" class="scan-placeholder">
+            <span>Waiting for first scan…</span>
+          </div>
+          <div class="live-pip">
+            <span class="live-pip-label">Live</span>
+            <img id="stream" src="/stream.mjpg" alt="Camera stream" />
+          </div>
+          <div id="video-overlay" class="video-overlay hidden">
+            <span>Camera unavailable</span>
+          </div>
+          <div class="drink-counter-overlay">
+            <span class="drink-counter-label">Drinks left</span>
+            <span id="drink-count" class="drink-counter-value">—</span>
+          </div>
+        </div>
+        <p id="scene-details" class="scene-details muted">Point the camera at your drinks</p>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel panel-count">
+          <div class="panel-head">
+            <h2>Inventory</h2>
+            <span id="confidence-badge" class="badge badge-muted">—</span>
+          </div>
+          <div class="count-display">
+            <span id="drink-count-large" class="count-display-value">—</span>
+            <span class="count-display-label">drinks remaining</span>
+          </div>
+          <p id="count-summary" class="count-summary muted">Point the camera at your drinks</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Scan config</h2>
+          </div>
+          <form id="config-form" class="config-form">
+            <label>
+              What to count
+              <input id="target-input" type="text" placeholder="drink, bottle, can…" required />
+            </label>
+            <label>
+              Scan interval (s)
+              <input id="interval-input" type="number" min="1" step="0.5" value="3" />
+            </label>
+            <label class="toggle">
+              <input id="detecting-toggle" type="checkbox" checked />
+              <span>Scanning enabled</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Apply settings</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Identified items</h2>
+            <span id="tag-count" class="badge">0</span>
+          </div>
+          <div id="tags" class="tags">
+            <p class="empty">No drinks identified yet</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="reorder-modal" class="modal hidden" role="dialog" aria-labelledby="reorder-title" aria-modal="true">
+    <div class="modal-backdrop" data-dismiss="reorder"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-dismiss="reorder" aria-label="Close">×</button>
+      <div class="modal-icon">⚠️</div>
+      <h2 id="reorder-title">Running low on drinks</h2>
+      <p id="reorder-message" class="modal-message">You only have 2 drinks left. Time to restock!</p>
+      <p class="modal-sub">Order more from:</p>
+      <ul class="order-suggestions">
+        <li>
+          <a href="https://www.glovoapp.com" target="_blank" rel="noopener noreferrer">
+            <span class="order-name">Glovo</span>
+            <span class="order-desc">Fast delivery from nearby stores</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://wolt.com" target="_blank" rel="noopener noreferrer">
+            <span class="order-name">Wolt</span>
+            <span class="order-desc">Restaurants, groceries &amp; drinks</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.uber.com/pl/en/ride/uber-eats/" target="_blank" rel="noopener noreferrer">
+            <span class="order-name">Uber Eats</span>
+            <span class="order-desc">Wide selection, quick delivery</span>
+          </a>
+        </li>
+      </ul>
+      <button type="button" class="btn btn-primary modal-dismiss" data-dismiss="reorder">Got it, I'll order</button>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
