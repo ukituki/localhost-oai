@@ -1,0 +1,13 @@
+[project]
+name = "localhost-oai"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.139.0",
+    "fastmcp>=3.4.4",
+    "httpx>=0.28.1",
+    "opencv-python>=5.0.0.93",
+    "pydantic-settings>=2.14.2",
+    "uvicorn>=0.51.0",
+]
