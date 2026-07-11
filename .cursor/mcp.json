@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "localhost-vision": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "app.mcp_server"]
+    },
+    "agentcard": { "url": "https://mcp.agentcard.sh/mcp" }
+  }
+}
